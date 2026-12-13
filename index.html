@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI</title>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px}
+#box{max-width:500px;margin:auto;background:#222;padding:20px;border-radius:15px}
+#chat{height:300px;overflow-y:auto;background:#000;padding:10px;text-align:left;border-radius:10px;margin-bottom:10px}
+input{width:70%;padding:10px;border-radius:10px;border:none}
+button{padding:10px 15px;border-radius:10px;border:none;background:#00c853;color:white}
+</style>
+</head>
+<body>
+<div id="box">
+<h2>🤖 My AI</h2>
+<div id="chat"></div>
+<input id="msg" placeholder="Kuch likho...">
+<button id="btn">Bhejo</button>
+</div>
+
+<script>
+const API_KEY = AQ.Ab8RN6JdxNw06lQw-olMShlEi5K8xmz8kuV7JRBdkYN7IQ6uQg
+
+document.getElementById("btn").onclick = async () => {
+  let input = document.getElementById("msg");
+  let chat = document.getElementById("chat");
+  let text = input.value;
+  if(!text) return;
+  chat.innerHTML += "<p><b>Tum:</b> " + text + "</p>";
+  input.value = "";
+  chat.innerHTML += "<p><b>AI:</b> Soch raha hun...</p>";
+
+  try {
+    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+      body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
+    });
+    let data = await res.json();
+    let reply = data.candidates[0].content.parts[0].text;
+    chat.innerHTML = chat.innerHTML.replace("Soch raha hun...", reply);
+  } catch(e) {
+    chat.innerHTML += "<p>Error aa gaya</p>";
+  }
+};
+</script>
+</body>
+</html>
