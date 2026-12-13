@@ -39,6 +39,10 @@ document.getElementById("btn").onclick = async () => {
       body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
     });
     let data = await res.json();
+    if(data.error){
+chat.innerHTML += "<p>Google Error: " + data.error.message + "</p>";
+return;
+    }
     let reply = data.candidates[0].content.parts[0].text;
     chat.innerHTML = chat.innerHTML.replace("Soch raha hun...", reply);
   } catch(e) {
