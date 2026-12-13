@@ -33,7 +33,7 @@ document.getElementById("btn").onclick = async () => {
   chat.innerHTML += "<p><b>AI:</b> Soch raha hun...</p>";
 
   try {
-    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
+    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
       body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
