@@ -46,8 +46,9 @@ return;
     let reply = data.candidates[0].content.parts[0].text;
     chat.innerHTML = chat.innerHTML.replace("Soch raha hun...", reply);
   } catch(e) {
-    chat.innerHTML += "<p>Error aa gaya</p>";
+chat.innerHTML += "<p>Asli Error: " + e.message + "</p>";
   }
+  
 };
 </script>
 </body>
